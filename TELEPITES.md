@@ -1,14 +1,20 @@
-# MediaPilot PWA 0.6.3
+# MediaPilot PWA 0.6.4
 
 1. A jelenlegi MediaPilotban exportálj JSON mentést. Azonos böngészőt és a GitHub Pages meglévő URL-jét használd, hogy az IndexedDB adatok megmaradjanak.
-2. Először telepítsd a v0.6.3 Workert az API csomag útmutatója alapján.
+2. Először telepítsd a v0.6.4 Workert az API csomag útmutatója alapján.
 3. Bontsd ki ezt a ZIP-et, és a GitHub repository meglévő PWA fájljai mellé/másold felül őket egy commitban. A már meglévő `privacy.html`, `terms.html`, repository egyéb fájljait ne töröld; nem szerepeltek az átadott 0.6.2 ZIP-ben. A ZIP fájljai közvetlenül a projekt gyökerébe kerüljenek, ne külön alkönyvtárba.
-4. A GitHub Pages közzététel után töltsd újra a MediaPilotot. A fejléc `0.6.3` legyen. Ha régi verziót mutat, zárd be a többi MediaPilot fület és töltsd újra; ne töröld a webhelyadatokat. A service worker cache `mediapilot-v063`. A régi IndexedDB neve, verziója, store-ja és fő kulcsa változatlan (`MediaPilot`, 1, `state`, `main`).
+4. A GitHub Pages közzététel után töltsd újra a MediaPilotot. A fejléc `0.6.4` legyen. Ha régi verziót mutat, zárd be a többi MediaPilot fület és töltsd újra; ne töröld a webhelyadatokat. A service worker cache `mediapilot-v064`. A régi IndexedDB neve, verziója, store-ja és fő kulcsa változatlan (`MediaPilot`, 1, `state`, `main`).
 5. Beállítások: válassz csatornát, csatlakoztasd a platformokat, ellenőrizd a frissítéseket. Meta KV binding szükséges. YouTube/TikTok újracsatlakoztatásra lehet szükség. Meta esetén külön csatlakoztatható mindkét platform. Az automatikus frissítés aktív munkamenetekre vonatkozik; nincs háttérütemezés. 
 6. A Tartalmakban ellenőrizd a galéria/lista módot, a színes platformlogókat, a videóadatlapot, és a korábbi duplikátumokat szükség esetén kézzel rendeld össze. A szinkronizálás automatikusan importál. A biztos egyezéshez azonos normalizált cím, max. 24 óra eltérés és max. 3 mp hosszkülönbség kell, egyetlen jelölttel; Instagram/Facebook eltérő vagy hiányzó metaadatainál gyakran szükséges kézi összevonás. A már meglévő külső azonosító az elsődleges. A bizonytalan egyezéseket nem vonja össze. Az előnézeti URL-ek szolgáltatófüggők; a megtekintett képeket helyi cache tárolja (max. 240 URL), a még le nem töltött/lejárott URL-ek esetén nincs előnézet felirat látszik.
 7. A statisztika mindig az utolsó mérést mutatja videónként/platformonként. Az időszakválasztó a történeti grafikonok időszakára vonatkozik (az aktuális összeg nem válik időszaki növekménnyé). A fiókszintű követők nem videónként értendők. A régi kézi mérések és a kampány-, napló-, prompt-, pénzügyi adatok megmaradnak. Új telepítésnél a 0.6.2-ben beégetett becsült méréseket már nem tölti be; a meglévő adatbázisban nem törli őket.
 
-## Ellenőrzés / korlátok
+## Új javítás: külső böngészős Meta-hitelesítés (0.6.4)
+- A Meta ablakban végezd el a bejelentkezést, majd az eredmény átadásáról szóló oldal után térj vissza az eredeti MediaPilot PWA-ba. Nem kell a külső böngészőben új MediaPilot példányt nyitni.
+- Az eredeti PWA ellenőrzi a Workerben rövid ideig titkosítva tárolt eredményt, előtérbe kerüléskor is. A KV terjedési késése miatt ez akár egy percig vagy tovább tarthat. Kézi ellenőrzés és megszakítás elérhető a Beállításokban. A függő folyamat rövid ideig újratöltés után is folytatható; lejárat 9 perc. Az ideiglenes state/verifier nem kerül IndexedDB-be vagy JSON-mentésbe. A Meta session-kulcs továbbra is sessionStorage-ban van.
+- A Worker és PWA együtt frissítendő. Új Meta secret vagy binding nem szükséges, a meglévő `META_SESSIONS` kell. Google/TikTok OAuth változatlan.
+- 0.6.4 ellenőrzés: Node 22 szintaxisellenőrzés, szimulált leválasztott OAuth callback, hibás verifier elutasítása, titkosított KV, kódcsere, visszajátszás elutasítása, megszakított engedélyezés, kliens újratöltés utáni folytatás és automatikus frissítési hívás. Élő Meta/PWA teszt nem történt.
+
+## 0.6.3 örökölt ellenőrzések / korlátok
 - Node 22 szintaxisellenőrzés: inline JS, integration.js, content.js, sw.js. Mintaadatokkal elkülönített VM teszt: 10 főoldali modul renderfüggvénye, négy platformkártya, automatikus egyezés, azonosító szerinti dedup, 100 → 150 → 200 kumulatív mérés, historikus grafikon, split/merge, JSON token szűrés és adatstruktúra-migráció. 
 - Teljes böngészős UI/IndexedDB/SW tesztet a környezet Chromium URLBlocklist házirendje akadályozta. A tényleges Android/Windows telepítést, OAuth popup viselkedést, service worker cache-t és éles API-hívásokat a célkörnyezetben ellenőrizni kell.
 - A Meta live integráció nincs igazolva; a Facebook Insights további engedélyt kérhet (lásd Worker útmutató). A részleges lekérésből nem állítja, hogy egy videó hiányzik. A szürke állapot azt jelenti, hogy teljesnek jelölt listában nem található kapcsolt rekord, nem bizonyíték arra, hogy a videó tényleg nem létezik a szolgáltatónál. Eltérő címnél ellenőrizd kézzel.

@@ -1,4 +1,4 @@
-const C='mediapilot-v063',TH='mediapilot-thumbnails-v1';
+const C='mediapilot-v064',TH='mediapilot-thumbnails-v1';
 const A=['./','index.html','integration.js','content.js','manifest.json','channels.webp','icon-512.png','settings.webp','campaigns.webp','content.webp','logo.webp','entry.webp','hero.webp','ideas.webp','icon-192.png','stats.webp','costs.webp','notes.webp','prompt.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mediapilot')&&k!==C&&k!==TH).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

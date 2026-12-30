@@ -1,4 +1,4 @@
-/* MediaPilot 0.6.3 content and analytics. No schema change: additive JSON fields. */
+/* MediaPilot 0.6.4 content and analytics. No schema change: additive JSON fields. */
 let detailId='',detailPlatform='',contentChannel='',contentSeries='',onlyMissing=false;
 const fmt=v=>v==null?'—':Number(v).toLocaleString('hu-HU',{maximumFractionDigits:1});
 const hasMetric=(r,k)=>r[k]!=null&&r[k]!==''&&Number.isFinite(Number(r[k]));
